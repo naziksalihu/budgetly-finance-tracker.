@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgetly - Sign In to Your Account</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 12px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .auth-container {
+            max-width: 440px;
+            width: 100%;
+        }
+        
+        .auth-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background-color: white;
+            padding: 2rem 2rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .auth-body {
+            background-color: white;
+            padding: 2rem;
+        }
+        
+        .auth-footer {
+            background-color: #f9fafb;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .form-control {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .logo {
+            width: 48px;
+            height: 48px;
+            background-color: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .forgot-link {
+            text-decoration: none;
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar mb-5">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16 13H8C7.45 13 7 12.55 7 12C7 11.45 7.45 11 8 11H16C16.55 11 17 11.45 17 12C17 12.55 16.55 13 16 13Z" fill="#2563eb"/>
+                    </svg>
+                    Budgetly
+                </a>
+                <a href="register.html" class="btn btn-outline-primary">Create Account</a>
+            </div>
+        </nav>
+
+        <!-- Login Form -->
+        <div class="row justify-content-center">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 5.5V7H9V5.5L3 7V9L10 10.5V15H8V17H8.5V22H15.5V17H16V15H14V10.5L21 9Z" fill="#2563eb"/>
+                            </svg>
+                        </div>
+                        <h3 class="fw-bold mb-2">Welcome Back</h3>
+                        <p class="text-muted">Sign in to continue to your account</p>
+                    </div>
+                    
+                    <div class="auth-body">
+                        <div id="message"></div>
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="password-container">
+                                    <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                                    <span class="password-toggle" id="passwordToggle">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 9C11.2044 9 10.4413 9.31607 9.87868 9.87868C9.31607 10.4413 9 11.2044 9 12C9 12.7956 9.31607 13.5587 9.87868 14.1213C10.4413 14.6839 11.2044 15 12 15C12.7956 15 13.5587 14.6839 14.1213 14.1213C14.6839 13.5587 15 12.7956 15 12C15 11.2044 14.6839 10.4413 14.1213 9.87868C13.5587 9.31607 12.7956 9 12 9ZM12 17C10.6739 17 9.40215 16.4732 8.46447 15.5355C7.52678 14.5979 7 13.3261 7 12C7 10.6739 7.52678 9.40215 8.46447 8.46447C9.40215 7.52678 10.6739 7 12 7C13.3261 7 14.5979 7.52678 15.5355 8.46447C16.4732 9.40215 17 10.6739 17 12C17 13.3261 16.4732 14.5979 15.5355 15.5355C14.5979 16.4732 13.3261 17 12 17ZM12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5Z" fill="currentColor"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <a href="#" class="forgot-link">Forgot password?</a>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">Sign In</button>
+                        </form>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <p class="mb-0">Don't have an account? <a href="register.html" class="text-primary text-decoration-none fw-medium">Sign up</a></p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted small">By signing in, you agree to Budgetly's <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                document.getElementById('message').innerHTML = `<div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    Please fill in both email and password.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+                return;
+            }
+
+            // Prepare form data for OAuth2
+            const formData = new URLSearchParams();
+            formData.append('username', email); // OAuth2 expects 'username'
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString()
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Save JWT token
+                    localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('user_email', email);
+
+                    document.getElementById('message').innerHTML = `<div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Login successful! Redirecting to your dashboard...
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+                    setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+                } else {
+                    const errorMsg = data.detail ? data.detail : JSON.stringify(data);
+                    document.getElementById('message').innerHTML = `<div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        ${errorMsg}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('message').innerHTML = `<div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Server error. Please try again later.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+            }
+        });
+
+        // Password visibility toggle
+        document.getElementById('passwordToggle').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icon
+            this.innerHTML = type === 'password' ? 
+                `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 9C11.2044 9 10.4413 9.31607 9.87868 9.87868C9.31607 10.4413 9 11.2044 9 12C9 12.7956 9.31607 13.5587 9.87868 14.1213C10.4413 14.6839 11.2044 15 12 15C12.7956 15 13.5587 14.6839 14.1213 14.1213C14.6839 13.5587 15 12.7956 15 12C15 11.2044 14.6839 10.4413 14.1213 9.87868C13.5587 9.31607 12.7956 9 12 9ZM12 17C10.6739 17 9.40215 16.4732 8.46447 15.5355C7.52678 14.5979 7 13.3261 7 12C7 10.6739 7.52678 9.40215 8.46447 8.46447C9.40215 7.52678 10.6739 7 12 7C13.3261 7 14.5979 7.52678 15.5355 8.46447C16.4732 9.40215 17 10.6739 17 12C17 13.3261 16.4732 14.5979 15.5355 15.5355C14.5979 16.4732 13.3261 17 12 17ZM12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5Z" fill="currentColor"/>
+                </svg>` :
+                `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.83 9L15 12.16C15 12.11 15 12.05 15 12C15 11.2044 14.6839 10.4413 14.1213 9.87868C13.5587 9.31607 12.7956 9 12 9C11.94 9 11.89 9 11.83 9ZM7.53 9.8L8.08 10.35C8.03 10.56 8 10.77 8 11C8 11.7956 8.31607 12.5587 8.87868 13.1213C9.44129 13.6839 10.2044 14 11 14C11.22 14 11.44 13.97 11.65 13.92L12.2 14.47C11.87 14.55 11.44 14.5 11 14.5C10.1739 14.5 9.40215 14.1732 8.46447 13.2355C7.52678 12.2979 7 11.3261 7 10.5C7 10.05 6.95 9.63 7.03 9.3L7.53 9.8ZM2 4.27L4.28 6.55L4.73 7C3.08 8.3 1.78 10 1 12C2.73 16.39 7 19.5 12 19.5C13.55 19.5 15.03 19.2 16.38 18.66L16.81 19.08L19.73 22L21 20.73L3.27 3L2 4.27ZM12 7C13.3261 7 14.5979 7.52678 15.5355 8.46447C16.4732 9.40215 17 10.6739 17 12C17 12.34 16.94 12.65 16.87 12.96L19.45 15.54C21.07 14.16 22.27 12.23 23 12C21.27 7.61 17 4.5 12 4.5C10.73 4.5 9.51 4.73 8.36 5.14L10.94 7.72C11.26 7.65 11.57 7.59 11.88 7.59C11.89 7.59 11.9 7.59 11.91 7.59C12.71 7.59 13.45 7.86 14.06 8.32L14.59 7.79C13.79 7.15 12.9 6.77 11.94 6.64C11.94 6.64 11.93 6.64 11.93 6.64L11.93 6.64C11.25 6.56 10.54 6.61 9.85 6.8L7.82 4.77C8.97 4.28 10.24 4 11.56 4C11.57 4 11.58 4 11.59 4C11.6 4 11.61 4 11.62 4C16.97 4 21.5 7.58 23 12C22.39 13.62 21.22 15.01 19.82 16.08L20.73 17C22.5 15.65 23.97 13.77 24.73 12.5C24.73 12.5 20.5 6.5 12 6.5C11.42 6.5 10.85 6.54 10.29 6.61L9.04 5.36C9.99 5.12 10.97 5 12 5C12.01 5 12.02 5 12.03 5C12.04 5 12.05 5 12.06 5C18.08 5 22.5 9.04 23.5 11.5C23.15 12.28 22.39 13.47 21.33 14.5L22.5 15.67C23.87 14.3 25 12.65 25 12.5C25 12.5 20.5 4.5 12 4.5C10.58 4.5 9.2 4.75 7.89 5.2L6.64 3.95L5.18 2.5L3.27 4.41L4.73 5.87L5.64 6.78L6.09 7.23C4.91 8 3.91 9 3.09 10.17L3.52 10.6C4.25 9.5 5.15 8.55 6.18 7.78L6.64 7.32L7.09 7.77C7.06 7.8 7.03 7.83 7 7.86L7.45 8.31C7.17 8.59 6.92 8.9 6.7 9.23L6.25 8.78L5.8 8.33L5.35 7.88L4.9 7.43L4.45 6.98L3.27 5.8L2 7.07L2.45 7.52L2.9 7.97L3.35 8.42L3.8 8.87L4.25 9.32L4.7 9.77L5.15 10.22L5.6 10.67L6.05 11.12L6.5 11.57L6.95 12.02L7.4 12.47L7.85 12.92L8.3 13.37L8.75 13.82L9.2 14.27L9.65 14.72L10.1 15.17L10.55 15.62L11 16.07L11.45 16.52L11.9 16.97L12.35 17.42L12.8 17.87L13.25 18.32L13.7 18.77L14.15 19.22L14.6 19.67L15.05 20.12L15.95 21.02L16.4 21.47L16.85 21.92L17.3 22.37L17.75 22.82L18.2 23.27L19.73 21.74L19.28 21.29L18.83 20.84L18.38 20.39L17.93 19.94L17.48 19.49L17.03 19.04L16.58 18.59L16.13 18.14L15.68 17.69L15.23 17.24L14.78 16.79L14.33 16.34L13.88 15.89L13.43 15.44L12.98 15L12.53 14.55L12.08 14.1L11.63 13.65L11.18 13.2L10.73 12.75L10.28 12.3L9.83 11.85L9.38 11.4L8.93 10.95L8.48 10.5L8.03 10.05L7.58 9.6L7.13 9.15L6.68 8.7L6.23 8.25L5.78 7.8L5.33 7.35L4.88 6.9L4.43 6.45L3.98 6L3.53 5.55L3.08 5.1L2.63 4.65L2.18 4.2L1.73 3.75L1.28 3.3L0.83 2.85L0.38 2.4L0 2.02L2.02 0L2.47 0.45L2.92 0.9L3.37 1.35L3.82 1.8L4.27 2.25L4.72 2.7L5.17 3.15L5.62 3.6L6.07 4.05L6.52 4.5L6.97 4.95L7.42 5.4L7.87 5.85L8.32 6.3L8.77 6.75L9.22 7.2L9.67 7.65L10.12 8.1L10.57 8.55L11.02 9L11.47 9.45L11.92 9.9L12.37 10.35L12.82 10.8L13.27 11.25L13.72 11.7L14.17 12.15L14.62 12.6L15.07 13.05L15.52 13.5L15.97 13.95L16.42 14.4L16.87 14.85L17.32 15.3L17.77 15.75L18.22 16.2L18.67 16.65L19.12 17.1L19.57 17.55L20.02 18L20.47 18.45L20.92 18.9L21.37 19.35L21.82 19.8L22.27 20.25L22.72 20.7L23.17 21.15L23.62 21.6L24.07 22.05L24.52 22.5L25 23L27 21L26.55 20.55L26.1 20.1L25.65 19.65L25.2 19.2L24.75 18.75L24.3 18.3L23.85 17.85L23.4 17.4L22.95 16.95L22.5 16.5L22.05 16.05L21.6 15.6L21.15 15.15L20.7 14.7L20.25 14.25L19.8 13.8L19.35 13.35L18.9 12.9L18.45 12.45L18 12L17.55 11.55L17.1 11.1L16.65 10.65L16.2 10.2L15.75 9.75L15.3 9.3L14.85 8.85L14.4 8.4L13.95 7.95L13.5 7.5L13.05 7.05L12.6 6.6L12.15 6.15L11.7 5.7L11.25 5.25L10.8 4.8L10.35 4.35L9.9 3.9L9.45 3.45L9 3L8.55 2.55L8.1 2.1L7.65 1.65L7.2 1.2L6.75 0.75L6.3 0.3L5.85 -0.15L5.4 -0.6L4.95 -1.05L4.5 -1.5L4.05 -1.95L3.6 -2.4L3.15 -2.85L2.7 -3.3L2.25 -3.75L1.8 -4.2L1.35 -4.65L0.9 -5.1L0.45 -5.55L0 -6L-2 4L-1.55 4.45L-1.1 4.9L-0.65 5.35L-0.2 5.8L0.25 6.25L0.7 6.7L1.15 7.15L1.6 7.6L2.05 8.05L2.5 8.5L2.95 8.95L3.4 9.4L3.85 9.85L4.3 10.3L4.75 10.75L5.2 11.2L5.65 11.65L6.1 12.1L6.55 12.55L7 13L7.45 13.45L7.9 13.9L8.35 14.35L8.8 14.8L9.25 15.25L9.7 15.7L10.15 16.15L10.6 16.6L11.05 17.05L11.5 17.5L11.95 17.95L12.4 18.4L12.85 18.85L13.3 19.3L13.75 19.75L14.2 20.2L14.65 20.65L15.1 21.1L15.55 21.55L16 22L16.45 22.45L16.9 22.9L17.35 23.35L17.8 23.8L18.25 24.25L18.7 24.7L19.15 25.15L19.6 25.6L20.05 26.05L20.5 26.5L20.95 26.95L21.4 27.4L21.85 27.85L22.3 28.3L22.75 28.75L23.2 29.2L23.65 29.65L24.1 30.1L24.55 30.55L25 31L27 29L26.55 28.55L26.1 28.1L25.65 27.65L25.2 27.2L24.75 26.75L24.3 26.3L23.85 25.85L23.4 25.4L22.95 24.95L22.5 24.5L22.05 24.05L21.6 23.6L21.15 23.15L20.7 22.7L20.25 22.25L19.8 21.8L19.35 21.35L18.9 20.9L18.45 20.45L18 20L17.55 19.55L17.1 19.1L16.65 18.65L16.2 18.2L15.75 17.75L15.3 17.3L14.85 16.85L14.4 16.4L13.95 15.95L13.5 15.5L13.05 15.05L12.6 14.6L12.15 14.15L11.7 13.7L11.25 13.25L10.8 12.8L10.35 12.35L9.9 11.9L9.45 11.45L9 11L8.55 10.55L8.1 10.1L7.65 9.65L7.2 9.2L6.75 8.75L6.3 8.3L5.85 7.85L5.4 7.4L4.95 6.95L4.5 6.5L4.05 6.05L3.6 5.6L3.15 5.15L2.7 4.7L2.25 4.25L1.8 3.8L1.35 3.35L0.9 2.9L0.45 2.45L0 2Z" fill="currentColor"/>
+                </svg>`;
+        });
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

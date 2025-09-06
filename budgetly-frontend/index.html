@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgetly - AI-Powered Personal Finance Tracker</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #10b981;
+      --dark: #1f2937;
+      --light: #f9fafb;
+      --gray: #6b7280;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+    }
+    
+    .navbar {
+      padding: 1rem 0;
+      background-color: white !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary) !important;
+      font-size: 1.5rem;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+    
+    .btn-success {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      padding: 5rem 0;
+    }
+    
+    .feature-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+      border-radius: 12px;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      background-color: #eff6ff;
+    }
+    
+    .display-4 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    footer {
+      background-color: var(--dark);
+    }
+    
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.1);
+      transition: background-color 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16 13H8C7.45 13 7 12.55 7 12C7 11.45 7.45 11 8 11H16C16.55 11 17 11.45 17 12C17 12.55 16.55 13 16 13Z" fill="#2563eb"/>
+        </svg>
+        Budgetly
+      </a>
+      <div class="d-flex">
+        <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+        <a href="register.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold mb-4">Take Control of Your Financial Future</h1>
+          <p class="lead mb-4">Budgetly uses AI to automatically track your spending, manage budgets, and provide actionable insights to improve your financial health.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="register.html" class="btn btn-primary btn-lg px-4 py-3">Get Started Free</a>
+            <a href="#features" class="btn btn-outline-dark btn-lg px-4 py-3">See How It Works</a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9i400IiB2aWV3Qm94PSIwIDAgNjAwIDQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmOWZmIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjIwMCIgcj0iODAiLz48Y2lyY2xlIGN4PSIzNTAiIGN5PSIyMDAiIHI9IjgwIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTAwIiByPSI4MCIvPjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjMwMCIgcj0iODAiLz48L2c+PC9zdmc+" alt="Budgetly App Dashboard" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5">
+    <div class="container py-5">
+      <div class="row text-center mb-5">
+        <div class="col-lg-8 mx-auto">
+          <h2 class="fw-bold mb-3">Smart Financial Management</h2>
+          <p class="text-muted">Budgetly combines powerful AI with intuitive design to give you complete control over your finances.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 feature-card p-4">
+            <div class="feature-icon mx-auto">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16 13H8C7.45 13 7 12.55 7 12C7 11.45 7.45 11 8 11H16C16.55 11 17 11.45 17 12C17 12.55 16.55 13 16 13Z" fill="#2563eb"/>
+              </svg>
+            </div>
+            <div class="card-body text-center p-0">
+              <h5 class="card-title fw-bold">Smart Budgeting</h5>
+              <p class="card-text text-muted">Easily allocate your income using the proven Needs/Wants/Savings framework.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 feature-card p-4">
+            <div class="feature-icon mx-auto">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z" fill="#2563eb"/>
+              </svg>
+            </div>
+            <div class="card-body text-center p-0">
+              <h5 class="card-title fw-bold">AI Categorization</h5>
+              <p class="card-text text-muted">Machine learning automatically categorizes your expenses with precision.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 feature-card p-4">
+            <div class="feature-icon mx-auto">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C6.49 22 2 17.51 2 12C2 6.49 6.49 2 12 2C17.51 2 22 6.49 22 12C22 17.51 17.51 22 12 22ZM12 4C7.59 4 4 7.59 4 12C4 16.41 7.59 20 12 20C16.41 20 20 16.41 20 12C20 7.59 16.41 4 12 4ZM12.5 13.5H11V7H12.5V13.5ZM12.5 16.5H11V15H12.5V16.5Z" fill="#2563eb"/>
+              </svg>
+            </div>
+            <div class="card-body text-center p-0">
+              <h5 class="card-title fw-bold">Smart Alerts</h5>
+              <p class="card-text text-muted">Receive instant notifications when you're approaching budget limits.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 feature-card p-4">
+            <div class="feature-icon mx-auto">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 5H3C2.45 5 2 5.45 2 6V18C2 18.55 2.45 19 3 19H21C21.55 19 22 18.55 22 18V6C22 5.45 21.55 5 21 5ZM8 17H4V7H8V17ZM14 17H10V7H14V17ZM20 17H16V7H20V17Z" fill="#2563eb"/>
+              </svg>
+            </div>
+            <div class="card-body text-center p-0">
+              <h5 class="card-title fw-bold">Visual Reports</h5>
+              <p class="card-text text-muted">Beautiful charts and monthly summaries help you understand your spending patterns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5 bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <h2 class="fw-bold mb-4">Ready to Transform Your Financial Life?</h2>
+          <p class="lead mb-4">Join thousands of users who are taking control of their finances with Budgetly.</p>
+          <a href="register.html" class="btn btn-primary btn-lg px-5 py-3">Start Your Free Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h5 class="text-white fw-bold mb-3">Budgetly</h5>
+          <p class="text-muted">The smart way to track spending, manage budgets, and achieve your financial goals.</p>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+          <h5 class="text-white fw-bold mb-3">Product</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Features</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Pricing</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Case Studies</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+          <h5 class="text-white fw-bold mb-3">Company</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">About</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Careers</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="text-white fw-bold mb-3">Legal</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Terms</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Privacy</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Cookies</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5 class="text-white fw-bold mb-3">Connect</h5>
+          <div class="d-flex gap-2">
+            <a href="#" class="social-icon text-white"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            <a href="#" class="social-icon text-white"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.001C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z"/></svg></a>
+            <a href="#" class="social-icon text-white"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 bg-gray">
+      <div class="row align-items-center">
+        <div class="col-md-6 small text-muted">&copy; 2025 Budgetly. All rights reserved.</div>
+        <div class="col-md-6 text-md-end small">
+          <a href="#" class="text-decoration-none text-muted me-3">Terms of Service</a>
+          <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+          <a href="#" class="text-decoration-none text-muted">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
